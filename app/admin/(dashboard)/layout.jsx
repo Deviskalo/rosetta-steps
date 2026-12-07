@@ -7,7 +7,7 @@ import "../../../public/assets/css/admin.css";
    and applies the remembered sidebar width so it never jumps. */
 const GUARD = `(function () {
   document.body.className = "admin";
-  /* Each section page announces itself to admin-sections.js this way. */
+  /* Each dashboard section announces itself to its page script this way. */
   var section = (window.location.pathname.match(/\\/admin\\/([a-z-]+)(?:\\/|\\.html)$/) || [])[1];
   if (section && section !== "news" && section !== "signin") {
     document.body.setAttribute("data-admin-page", section);

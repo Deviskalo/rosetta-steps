@@ -21,6 +21,10 @@ function loadScript(src) {
   });
 }
 
+/* Sections that have been ported to React own their behaviour, so the legacy
+   section script must not load on them and drive the same DOM. */
+const REACT_SECTIONS = ["/admin/students"];
+
 export default function AdminBoot({ mode = "dashboard" }) {
   const path = adminPath(usePathname());
 
@@ -33,8 +37,10 @@ export default function AdminBoot({ mode = "dashboard" }) {
           "/assets/js/admin.js",
           path.startsWith("/admin/news")
             ? "/assets/js/admin-news.js"
-            : "/assets/js/admin-sections.js"
-        ];
+            : REACT_SECTIONS.includes(path)
+              ? null
+              : "/assets/js/admin-sections.js"
+        ].filter(Boolean);
 
   const key = files.join(",");
 

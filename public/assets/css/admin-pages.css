@@ -963,6 +963,12 @@
   display: none;
 }
 
+/* The dialog sits over the page, so the page behind it must not scroll. The
+   dashboard scripts add this class while a dialog is open and drop it on close. */
+body.modal-open {
+  overflow: hidden;
+}
+
 .admin-modal__card {
   width: min(100%, 560px);
   max-height: calc(100vh - 44px);
