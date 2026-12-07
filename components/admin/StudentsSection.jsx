@@ -2,17 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { GRADE_OPTIONS, students as studentsStore } from "../../lib/admin/store";
-import {
-  avatarTone,
-  csv,
-  dateLabel,
-  initials,
-  number,
-  statusLabel,
-  todayISO,
-  toast,
-  uid
-} from "../../lib/admin/format";
+import { csv, dateLabel, number, todayISO, toast, uid } from "../../lib/admin/format";
+import { PersonCell, StatusPill, useModalLock } from "./bits";
 
 const PER_PAGE = 12;
 
@@ -36,26 +27,6 @@ const EMPTY_FORM = {
   scholarship: false,
   notes: ""
 };
-
-function Avatar({ name }) {
-  return <span className={"avatar avatar--" + avatarTone(name)}>{initials(name)}</span>;
-}
-
-function PersonCell({ name, sub }) {
-  return (
-    <span className="person">
-      <Avatar name={name} />
-      <span>
-        <strong>{name}</strong>
-        <small>{sub}</small>
-      </span>
-    </span>
-  );
-}
-
-function StatusPill({ status }) {
-  return <span className={"status status--" + status}>{statusLabel(status)}</span>;
-}
 
 /* The student register, in React. This is the first dashboard section off the
    plain scripts: filters, paging, the add/edit dialog, archiving and the CSV
@@ -99,24 +70,7 @@ export default function StudentsSection() {
     if (badge) badge.textContent = String(list.length);
   }, [list.length]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    document.body.classList.add("modal-open");
-    const onKey = (event) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    const timer = window.setTimeout(() => {
-      if (nameRef.current) nameRef.current.focus({ preventScroll: true });
-    }, 40);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      window.clearTimeout(timer);
-      if (!document.querySelector(".admin-modal:not([hidden])")) {
-        document.body.classList.remove("modal-open");
-      }
-    };
-  }, [open]);
+  useModalLock(open, () => setOpen(false), nameRef);
 
   const rows = useMemo(() => {
     const needle = term.toLowerCase();
