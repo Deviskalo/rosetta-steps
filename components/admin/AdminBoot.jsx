@@ -23,7 +23,7 @@ function loadScript(src) {
 
 /* Sections that have been ported to React own their behaviour, so the legacy
    section script must not load on them and drive the same DOM. */
-const REACT_SECTIONS = ["/admin/students", "/admin/applications"];
+const REACT_SECTIONS = ["/admin/students", "/admin/applications", "/admin/messages"];
 
 export default function AdminBoot({ mode = "dashboard" }) {
   const path = adminPath(usePathname());
