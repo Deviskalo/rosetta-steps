@@ -113,6 +113,10 @@ folder from the current URL, so they work at the clean route and the legacy
 - `public/` — everything served as-is: `assets/` (CSS, JS, images),
   `robots.txt`, `sitemap.xml`.
 - `scripts/` — the checks and `postbuild.js`.
+- `AGENTS.md` — the rules for changing the code without breaking the URLs, the
+  base path or the two admin layers, and `docs/admin-migration.md` — the
+  dashboard's section-by-section move to React and the plan for deleting the
+  plain scripts.
 
 ## Checks
 
