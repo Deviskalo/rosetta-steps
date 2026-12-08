@@ -68,12 +68,12 @@ it with `taskkill //F //T //PID <pid>`; `curl` needs `--noproxy '*'`.
 | `app/admin/(dashboard)/layout.jsx` | React | Shell markup, the pre-paint sign-in guard, `body` classes and `data-admin-page` |
 | `components/admin/AdminSidebar.jsx`, `AdminTopbar.jsx` | React | Sidebar, topbar, search field, notification popover markup |
 | `components/admin/AdminBoot.jsx` | React | Loads `staff.js` → `admin-store.js` → `admin.js` → the route script, once hydrated; `REACT_SECTIONS` decides whether `admin-sections.js` loads |
-| `components/admin/*Section.jsx` | React | Ported sections (students, applications, messages), their dialogs and their interactions |
+| `components/admin/*Section.jsx` | React | Ported sections (students, applications, messages, donations), their dialogs and their interactions |
 | `lib/admin/store.js` | React | Seeded collections over the legacy keys (`students`, `applications`, `messages`) |
 | `lib/admin/format.js` | React | `number`, `money`, `dateLabel`, `timeLabel`, `initials`, `avatarTone`, `statusLabel`, `uid`, `csv`, `toast` |
 | `public/assets/js/admin-store.js` | Plain script | The `RosettaAdmin` global: seeds, `SEED_VERSION` + `MIGRATIONS`, `store()`, modal helpers, formatting copies |
 | `public/assets/js/admin.js` | Plain script | Shell behaviour: sidebar collapse/drawer, search, bell, session, badges, sign-out |
-| `public/assets/js/admin-sections.js` | Plain script | Sections not yet ported (`donations`, `scholarships`, `analytics`, `pages`, `gallery`, `settings`, `profile`) |
+| `public/assets/js/admin-sections.js` | Plain script | Sections not yet ported (`scholarships`, `analytics`, `pages`, `gallery`, `settings`, `profile`) |
 | `public/assets/js/admin-news.js` | Plain script | The story desk (`/admin/news`) |
 
 A route is driven by exactly one of the two layers. If a section has a React

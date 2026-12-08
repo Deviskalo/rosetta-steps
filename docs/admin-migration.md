@@ -13,7 +13,7 @@ deleting the legacy layer when there are no sections left.
 | Students | `/admin/students` | React | `components/admin/StudentsSection.jsx`, `students` in `lib/admin/store.js` |
 | Applications | `/admin/applications` | React | `components/admin/ApplicationsSection.jsx`, `applications` |
 | Messages | `/admin/messages` | React | `components/admin/MessagesSection.jsx`, `messages` |
-| Donations | `/admin/donations` | plain script | `donationsPage()` in `admin-sections.js` |
+| Donations | `/admin/donations` | React | `components/admin/DonationsSection.jsx`, `donations` |
 | Scholarships | `/admin/scholarships` | plain script | `scholarshipsPage()` |
 | Analytics | `/admin/analytics` | plain script | `analyticsPage()` |
 | Pages | `/admin/pages` | plain script | `pagesPage()` |
@@ -34,7 +34,7 @@ skipped on ported routes.
 Work through these in order; each step has a failure mode if skipped.
 
 1. **Read the legacy function.** In `admin-sections.js`, find the section's
-   function (`donationsPage()` next) and the markup it drives in
+   function (`scholarshipsPage()` next) and the markup it drives in
    `app/admin/(dashboard)/<section>/page.jsx`. Note every element id it
    queries, every class it adds, every `A.*` helper it calls, every event it
    binds, and the order it sorts or filters records in. The port reproduces
@@ -172,5 +172,9 @@ and deliberate, and each is a decision to make, not a bug to fix while porting:
 - Messages: newest-first sort compares the `received` string (so `msg-003`
   sorts first), unread and starred filters hide archived records, "Mark all
   read" clears archived records too, and archive/delete clear the open thread.
+- Donations: "This month" and the goal bar follow today's month, so the exported
+  page shows whatever month the build ran in, and a gift is prepended even if
+  the browser then refuses to save it. The old page carried the log-donation
+  dialog twice; the port has it once.
 - Everywhere: a failed `localStorage` write is not surfaced consistently; some
   handlers show a toast, some ignore the boolean `replace()` returns.
